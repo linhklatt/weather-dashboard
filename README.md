@@ -1,33 +1,61 @@
-# weather-dashboard
+# Atmos · Weather Dashboard
 
-## Description
+A responsive weather explorer that turns forecast data into a clean, readable dashboard. Search for cities around the world, explore upcoming conditions, and switch between Fahrenheit and Celsius without reloading the forecast.
 
-For the Server-Side APIs Challenge , I've made a Weather DashBoard which can show you the current and the next 5 days forecast weather for multiple cities. By in put your desire city in the search box, you can see the weather pops up after you hit the search button. The dashboard will show you the Date, Temp, Wind, and Humidity of the city that you choose.
+**Portfolio project by Linh Klatt** · Software Engineering
 
-## Usage
+[Live site](https://linhklatt.github.io/weather-dashboard/) · [Source code](https://github.com/linhklatt/weather-dashboard)
 
-1. To view the webpage, please follow this URL: https://linhklatt.github.io/weather-dashboard/
+![Atmos dashboard in intentionally labeled demo mode](assets/images/dashboard-preview.jpg)
 
-2. This is my Weather Dashboard. There are some city samples that show as the screenshots. The recent city is Arizona. All the searched cities will be save in local storage and show on the left side of the webpage.
+## Features
 
-![Screen shot of my application](./assets/images/weather-dashboard1.jpg)
+- Current temperature, feels-like temperature, daily high and low, wind speed, humidity, rain probability, and sunset.
+- An SVG temperature chart covering the next 24 hours and a seven-day outlook.
+- City search with location disambiguation, quick picks, and locally saved recent searches.
+- Instant °F / °C and mph / km/h switching, with remembered unit preference.
+- Responsive dark interface, keyboard-friendly controls, semantic markup and accessible status announcements.
+- Request cancellation, timeout handling, and clearly labeled demo or stale data when the forecast service cannot be reached.
 
-You can input your city you wish to look up in this search box then you click the search button below the search box
+## Run locally
 
-![Screen shot of my application](./assets/images/weather-dashboard2.jpg)
+No API credentials, framework, build steps, or npm packages are needed. Serve the repository over HTTP (ES modules do not load reliably from a file URL):
 
-This show the current weather of Arizona at the moment
+```bash
+git clone https://github.com/linhklatt/weather-dashboard.git
+cd weather-dashboard
+python3 -m http.server 8080
+```
 
-![Screen shot of my application](./assets/images/weather-dashboard3.jpg)
+Open [http://localhost:8080](http://localhost:8080) in your browser. Select **View demo** to explore a deterministic sample without relying on current conditions. Click **Refresh** to retrieve a fresh forecast. Demo values are illustrative and must not be used for weather-related decisions.
 
-This shows the next five days forecast of Arizona city.
+## Architecture
 
-![Screen shot of my application](./assets/images/weather-dashboard4.jpg)
+```text
+index.html             Semantic dashboard layout
+assets/css/style.css   Responsive design system
+assets/js/script.js    UI rendering, state, request lifecycle
+assets/js/weather.js   API URLs, normalization, pure formatting helpers
+assets/images/         Local favicon and project assets
+tests/weather.test.js   Node.js unit tests
+```
 
-## License
+The browser queries the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api), then requests current, hourly, and daily data from the [Forecast API](https://open-meteo.com/en/docs). Weather data are kept in metric units internally and converted on display. All forecast timestamps use the selected city's timezone. Search history and preferences are stored only in the browser.
 
-N/A
+The app uses native JavaScript modules, Fetch, SVG, HTML and CSS. No frontend secrets or third-party UI dependencies are required. The free API is intended for noncommercial use; review [Open-Meteo's terms](https://open-meteo.com/en/terms) before commercial deployment.
 
-## Credit
+## Testing
 
-Please refer to the license in the repo.
+Node.js 20 or newer:
+
+```bash
+npm test
+```
+
+Tests verify unit conversion, weather-code mapping, deduplicated history, date formatting, URL encoding, fixture validation, hourly slicing, and HTTP error handling. They run without a network connection.
+
+## Evolution
+
+This project began as a server-side APIs coding challenge in 2022. The AI-assisted portfolio revision preserves its original goal of city search, weather summaries, forecasts and recent searches while removing the hard-coded weather key, improving the user experience, and separating data logic from rendering.
+
+Weather data are provided by [Open-Meteo](https://open-meteo.com/), with geographic search data from GeoNames. Current conditions are model estimates, not emergency guidance.

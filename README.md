@@ -59,4 +59,3 @@ Tests verify unit conversion, weather-code mapping, deduplicated history, date f
 This project began as a server-side APIs coding challenge in 2022. The AI-assisted portfolio revision preserves its original goal of city search, weather summaries, forecasts and recent searches while removing the hard-coded weather key, improving the user experience, and separating data logic from rendering.
 
 Weather data are provided by [Open-Meteo](https://open-meteo.com/), with geographic search data from GeoNames. Current conditions are model estimates, not emergency guidance.
-

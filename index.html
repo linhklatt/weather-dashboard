@@ -1,57 +1,152 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A responsive weather dashboard with current conditions, hourly trends, and a seven-day forecast.">
-  <meta name="theme-color" content="#101b2d">
-  <title>Weather Dashboard | Linh Klatt</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script type="module" src="assets/js/script.js"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to forecast</a>
-  <div class="shell">
-    <aside class="sidebar" aria-label="Locations">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">☀</span><span>atmos<span class="brand-dot">.</span><small>WEATHER DASHBOARD</small></span></a>
-      <div class="search-section">
-        <p class="eyebrow">EXPLORE</p>
-        <form id="search-form">
-          <label for="city">Find a city</label>
-          <div class="search-input"><span aria-hidden="true">⌕</span><input id="city" type="search" placeholder="e.g. Seattle" autocomplete="off" required minlength="2"><button type="submit" aria-label="Search cities">↗</button></div>
-        </form>
-        <div id="search-results" aria-live="polite"></div>
-      </div>
-      <div class="saved-section">
-        <div class="section-label"><p class="eyebrow">QUICK PICKS</p></div>
-        <div id="quick-picks" class="location-list"></div>
-        <div class="section-label recent-label"><p class="eyebrow">RECENT SEARCHES</p><button type="button" id="clear" class="text-button">Clear</button></div>
-        <div id="recent" class="location-list"></div>
-      </div>
-      <div class="sidebar-foot"><span class="source-dot"></span><div>Open-Meteo<span>Global forecast data</span></div></div>
-    </aside>
-    <main id="main">
-      <header class="topbar">
-        <div><p class="eyebrow">YOUR DAILY OUTLOOK</p><h1>Weather overview</h1></div>
-        <div class="controls">
-          <div class="units" role="group" aria-label="Temperature units"><button id="fahrenheit" aria-pressed="true">°F</button><button id="celsius" aria-pressed="false">°C</button></div>
-          <button id="refresh" class="refresh" type="button" aria-label="Refresh forecast"><span aria-hidden="true">↻</span> <span class="refresh-label">Refresh</span></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A responsive weather dashboard with current conditions, hourly trends, and a seven-day forecast."
+    />
+    <meta name="theme-color" content="#101b2d" />
+    <title>Weather Dashboard | Linh Klatt</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script type="module" src="assets/js/script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to forecast</a>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Locations">
+        <a class="brand" href="./"
+          ><span class="brand-mark" aria-hidden="true">☀</span
+          ><span
+            >atmos<span class="brand-dot">.</span
+            ><small>WEATHER DASHBOARD</small></span
+          ></a
+        >
+        <div class="search-section">
+          <p class="eyebrow">EXPLORE</p>
+          <form id="search-form">
+            <label for="city">Find a city</label>
+            <div class="search-input">
+              <span aria-hidden="true">⌕</span
+              ><input
+                id="city"
+                type="search"
+                placeholder="e.g. Seattle"
+                autocomplete="off"
+                required
+                minlength="2"
+              /><button type="submit" aria-label="Search cities">↗</button>
+            </div>
+          </form>
+          <div id="search-results" aria-live="polite"></div>
         </div>
-      </header>
-      <p id="status" class="status" role="status" aria-live="polite">Getting your forecast…</p>
-      <section class="hero" id="hero" aria-label="Current conditions">
-        <div class="hero-content"><p class="hero-label"><span id="badge-dot"></span><span id="badge">DEMO DATA</span></p><h2 id="place">San Francisco</h2><p id="place-detail" class="city-detail">California, United States</p><div class="temperature"><span id="temperature">—</span><span id="temp-unit">°F</span></div><p id="condition" class="condition">Partly cloudy</p><p id="feels" class="feels"></p></div>
-        <div class="hero-art" id="hero-art" aria-hidden="true"></div>
-        <div class="hero-bottom"><span id="updated">Local time</span><button id="demo" type="button">View demo</button></div>
-      </section>
-      <section class="metrics" aria-label="Weather details" id="metrics"></section>
-      <div class="lower-grid">
-        <section class="panel hourly-panel"><div class="panel-header"><div><p class="eyebrow">NEXT 24 HOURS</p><h2>Temperature trend</h2></div><span class="panel-pill">Hourly</span></div><div id="chart"></div><div id="hourly" class="hour-grid"></div></section>
-        <section class="panel week-panel"><div class="panel-header"><div><p class="eyebrow">LOOKING AHEAD</p><h2>7-day forecast</h2></div><span class="panel-pill">Daily</span></div><div id="week"></div></section>
-      </div>
-      <footer><span>Built by Linh Klatt · Software Engineering</span><span>Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://github.com/linhklatt/weather-dashboard" target="_blank" rel="noopener">Source code ↗</a></span></footer>
-    </main>
-  </div>
-</body>
+        <div class="saved-section">
+          <div class="section-label"><p class="eyebrow">QUICK PICKS</p></div>
+          <div id="quick-picks" class="location-list"></div>
+          <div class="section-label recent-label">
+            <p class="eyebrow">RECENT SEARCHES</p>
+            <button type="button" id="clear" class="text-button">Clear</button>
+          </div>
+          <div id="recent" class="location-list"></div>
+        </div>
+        <div class="sidebar-foot">
+          <span class="source-dot"></span>
+          <div>Open-Meteo<span>Global forecast data</span></div>
+        </div>
+      </aside>
+      <main id="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YOUR DAILY OUTLOOK</p>
+            <h1>Weather overview</h1>
+          </div>
+          <div class="controls">
+            <div class="units" role="group" aria-label="Temperature units">
+              <button id="fahrenheit" aria-pressed="true">°F</button
+              ><button id="celsius" aria-pressed="false">°C</button>
+            </div>
+            <button
+              id="refresh"
+              class="refresh"
+              type="button"
+              aria-label="Refresh forecast"
+            >
+              <span aria-hidden="true">↻</span>
+              <span class="refresh-label">Refresh</span>
+            </button>
+          </div>
+        </header>
+        <p id="status" class="status" role="status" aria-live="polite">
+          Getting your forecast…
+        </p>
+        <section class="hero" id="hero" aria-label="Current conditions">
+          <div class="hero-content">
+            <p class="hero-label">
+              <span id="badge-dot"></span><span id="badge">DEMO DATA</span>
+            </p>
+            <h2 id="place">San Francisco</h2>
+            <p id="place-detail" class="city-detail">
+              California, United States
+            </p>
+            <div class="temperature">
+              <span id="temperature">—</span><span id="temp-unit">°F</span>
+            </div>
+            <p id="condition" class="condition">Partly cloudy</p>
+            <p id="feels" class="feels"></p>
+          </div>
+          <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+          <div class="hero-bottom">
+            <span id="updated">Local time</span
+            ><button id="demo" type="button">View demo</button>
+          </div>
+        </section>
+        <section
+          class="metrics"
+          aria-label="Weather details"
+          id="metrics"
+        ></section>
+        <div class="lower-grid">
+          <section class="panel hourly-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">NEXT 24 HOURS</p>
+                <h2>Temperature trend</h2>
+              </div>
+              <span class="panel-pill">Hourly</span>
+            </div>
+            <div id="chart"></div>
+            <div id="hourly" class="hour-grid"></div>
+          </section>
+          <section class="panel week-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">LOOKING AHEAD</p>
+                <h2>7-day forecast</h2>
+              </div>
+              <span class="panel-pill">Daily</span>
+            </div>
+            <div id="week"></div>
+          </section>
+        </div>
+        <footer>
+          <span>Built by Linh Klatt · Software Engineering</span
+          ><span
+            >Weather data:
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener"
+              >Open-Meteo</a
+            >
+            ·
+            <a
+              href="https://github.com/linhklatt/weather-dashboard"
+              target="_blank"
+              rel="noopener"
+              >Source code ↗</a
+            ></span
+          >
+        </footer>
+      </main>
+    </div>
+  </body>
 </html>
